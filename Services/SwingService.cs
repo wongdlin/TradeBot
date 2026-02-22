@@ -29,16 +29,12 @@ public class SwingService
         var middleIndex = _lookback;
         var middle = candles[middleIndex];
 
-        if (IsSwingHigh(candles, middleIndex)){
+        if (IsSwingHigh(candles, middleIndex))
             _swingHighs.Add(middle);
-            Console.WriteLine("Swing High: " + middle.Time);
-        }
 
         if (IsSwingLow(candles, middleIndex))
-        {
             _swingLows.Add(middle);
-            Console.WriteLine("Swing Low: " + middle.Time);
-        }
+
     }
 
     private bool IsSwingHigh(List<Candle> candles, int index)

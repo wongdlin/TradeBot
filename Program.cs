@@ -1,6 +1,7 @@
 var marketData = new MarketDataService();
 var candleService = new CandleService();
 var swingService = new SwingService(candleService);
+var levelService = new LevelService();
 
 // Load CSV
 marketData.LoadFromCsv("eurusd-m15-bid-2025-01-01-2025-12-31.csv");
@@ -10,6 +11,7 @@ marketData.OnNewCandle += c =>
 {
     candleService.AddCandle(c);
     swingService.ProcessCandle(c);
+    levelService.ProcessCandle(c);
 };
 
 // Start replay (simulate live feed)
